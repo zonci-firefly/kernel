@@ -77,3 +77,22 @@
 		#gpio-cells = <2>;
 	};
 };
+
+&pinctrl {
+	indicators {
+		indicator_power: indicator-power {
+			rockchip,pins = <4 RK_PC3 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+&firefly_leds {
+       power_indicator: power-indicator {
+		label = "firefly:none:power";
+		linux,default-trigger = "ir-power-click";
+		default-state = "on";
+		gpios = <&gpio4 RK_PC3 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&indicator_power>;
+       };
+};
