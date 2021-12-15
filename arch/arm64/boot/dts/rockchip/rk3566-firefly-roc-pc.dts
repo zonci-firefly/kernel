@@ -20,9 +20,60 @@
 / {
     model = "Firefly RK3566-ROC-PC HDMI(Linux)";
     compatible = "rockchip,rk3566-firefly-roc-pc", "rockchip,rk3566";
+
+	sc16is752_clk: sc16is752_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <14745600>;
+	};
 };
 
 &route_hdmi {
 	status = "okay";
 	connect = <&vp0_out_hdmi>;
+};
+
+&i2c1 {
+	status = "okay";
+	sc16is752@49 {
+		compatible = "nxp,sc16is752";
+		reg = <0x49>;
+		clocks = <&sc16is752_clk>;
+		interrupt-parent = <&gpio4>;
+		interrupts = <RK_PC5 IRQ_TYPE_EDGE_FALLING>;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+};
+
+&i2c3 {
+	status = "okay";
+	sc16is752@49 {
+		compatible = "nxp,sc16is752";
+		reg = <0x49>;
+		clocks = <&sc16is752_clk>;
+		interrupt-parent = <&gpio4>;
+		interrupts = <RK_PC2 IRQ_TYPE_EDGE_FALLING>;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+};
+
+&spi1 {
+	status = "disabled";
+	max-freq = <48000000>;
+	dev-port = <0>;
+	pinctrl-0 = <&spi1m1_pins &spi1m1_cs0>;
+	pinctrl-1 = <&spi1m1_pins_hs>;
+
+	sc16is752@0 {
+		compatible = "nxp,sc16is752";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+		clocks = <&sc16is752_clk>;
+		interrupt-parent = <&gpio4>;
+		interrupts = <RK_PC6 IRQ_TYPE_EDGE_FALLING>;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
 };
