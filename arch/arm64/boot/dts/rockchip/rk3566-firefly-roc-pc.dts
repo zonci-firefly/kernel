@@ -35,9 +35,9 @@
 
 &i2c1 {
 	status = "okay";
-	sc16is752@49 {
+	sc16is752@48 {
 		compatible = "nxp,sc16is752";
-		reg = <0x49>;
+		reg = <0x48>;
 		clocks = <&sc16is752_clk>;
 		interrupt-parent = <&gpio4>;
 		interrupts = <RK_PC5 IRQ_TYPE_EDGE_FALLING>;
