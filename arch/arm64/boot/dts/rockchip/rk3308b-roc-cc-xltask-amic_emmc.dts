@@ -12,7 +12,7 @@
 	compatible = "firefly,rk3308-roc-cc-plus-amic_emmc", "firefly,rk3308", "rockchip,rk3308";
 
 	chosen {
-		bootargs = "earlycon=uart8250,mmio32,0xff0e0000 swiotlb=1 console=ttyFIQ0 root=PARTLABEL=rootfs rootfstype=ext4 rootwait snd_aloop.index=7 snd_aloop.use_raw_jiffies=1 overlayroot=device:dev=PARTLABEL=userdata,fstype=ext4,mkfs=1 coherent_pool=1m systemd.gpt_auto=0 cgroup_enable=memory swapaccount=1";
+		bootargs = "earlycon=uart8250,mmio32,0xff0c0000 swiotlb=1 console=ttyFIQ0 root=PARTLABEL=rootfs rootfstype=ext4 rootwait snd_aloop.index=7 snd_aloop.use_raw_jiffies=1 overlayroot=device:dev=PARTLABEL=userdata,fstype=ext4,mkfs=1 coherent_pool=1m systemd.gpt_auto=0 cgroup_enable=memory swapaccount=1";
 	};
 
 	pdm_i2s_dais: pdm-i2s-dais {
@@ -151,10 +151,10 @@
 };
 
 &fiq_debugger {
-	status = "disabled";
+	status = "okay";
 	pinctrl-names = "default";
-	pinctrl-0 = <&uart4_xfer>;
-	rockchip,serial-id = <4>;
+	pinctrl-0 = <&uart2m1_xfer>;
+	rockchip,serial-id = <2>;
 };
 
 &sdmmc {
@@ -190,7 +190,7 @@
 };
 
 &uart2 {
-	status = "okay";
+	status = "disabled";
 };
 
 &uart3 {
