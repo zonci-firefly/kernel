@@ -175,7 +175,12 @@
 };
 
 &gpio_keys {
-	status = "disabled";
+	status = "okay";
+	setup {
+		gpios = <&gpio4 RK_PD1 GPIO_ACTIVE_LOW>;
+		linux,code = <KEY_SETUP>;
+		label = "GPIO Key Setup";
+	};
 };
 
 
