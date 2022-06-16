@@ -44,6 +44,11 @@
 		gpio-controller;
 		#gpio-cells = <2>;
 	};
+
+	pcf8563@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
+	};
 };
 
 &i2c3 {
@@ -56,6 +61,13 @@
 		interrupts = <RK_PC2 IRQ_TYPE_EDGE_FALLING>;
 		gpio-controller;
 		#gpio-cells = <2>;
+	};
+};
+
+&i2c4 {
+	pcf8563@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
 	};
 };
 
