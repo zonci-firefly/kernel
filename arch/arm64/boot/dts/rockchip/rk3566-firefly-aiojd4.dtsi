@@ -361,8 +361,43 @@
 		irq_enable = <0>;
 		poll_delay_ms = <30>;
 		layout = <4>;
-		status = "okay";
+		status = "disabled";
 	};
+	sc16is750: sc16is750@51 {
+		compatible = "nxp,sc16is750";
+		reg = <0x51>;
+		clocks = <&sc16is752_clk>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <21 IRQ_TYPE_EDGE_FALLING>;
+		gpio-controller;
+		#gpio-cells = <2>;
+
+	};
+	sc16is752_clk:sc16is752_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		reg = <0>;
+		clock-frequency = <14745600>;
+	};
+
+
+//	sc16is752:sc16is752@49 {
+//		compatible = "nxp,sc16is752";
+//		reg = <0x49>;
+//		clocks = <&sc16is752_clk>;
+//		interrupt-parent = <&gpio0>;
+//		interrupts = <&gpio0 RK_PC5 IRQ_TYPE_LEVEL_LOW>;
+//		status = "okay";
+//		
+//	
+//		sc16is752_clk:sc16is752_clk {
+//			compatible = "fixed-clock";
+//			#clock-cells = <0>;
+//			reg = <0>;
+//			clock-frequency = <14745600>;
+//	};
+//
+//	};
 };
 
 /delete-node/ &hym8563;
