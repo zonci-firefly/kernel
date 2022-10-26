@@ -112,6 +112,38 @@
 			default-state = "on";
 			gpios = <&gpio4 RK_PA1 GPIO_ACTIVE_HIGH>;
 		};
+
+		power_indicator: power-indicator {
+			label = "firefly:none:power";
+			linux,default-trigger = "ir-power-click";
+			default-state = "on";
+			gpios = <&gpio3 RK_PD7 GPIO_ACTIVE_HIGH>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&indicator_power>;
+		};
+
+		nfc_ctl: nfc-ctl {
+			label = "firefly:none:nfc";
+			linux,default-trigger = "ir-user-click";
+			default-state = "off";
+			gpios = <&gpio3 RK_PD6 GPIO_ACTIVE_LOW>;
+		};
+
+		printer_ctl: printer-ctl {
+			label = "firefly:none:printer";
+			linux,default-trigger = "ir-user-click";
+			default-state = "off";
+			gpios = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
+		};
+
+		light_led: light-led {
+			label = "firefly:blue:light";
+			linux,default-trigger = "ir-user-click";
+			default-state = "on";
+			gpios = <&gpio0 RK_PC2 GPIO_ACTIVE_HIGH>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&led_light>;
+		};
 	};
 };
 
@@ -320,6 +352,14 @@
          led_user: led-user {
              rockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
          };
+
+		indicator_power: indicator-power {
+			rockchip,pins = <3 RK_PD7 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		led_light: led-light {
+			rockchip,pins = <0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
     };
 };
 
