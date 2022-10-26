@@ -363,12 +363,12 @@
 		layout = <4>;
 		status = "disabled";
 	};
-	sc16is750: sc16is750@51 {
-		compatible = "nxp,sc16is750";
-		reg = <0x51>;
+	sc16is752: sc16is752@51 {
+		compatible = "nxp,sc16is752";
+		reg = <0x48>;
 		clocks = <&sc16is752_clk>;
 		interrupt-parent = <&gpio0>;
-		interrupts = <21 IRQ_TYPE_EDGE_FALLING>;
+		interrupts = <RK_PC5 IRQ_TYPE_EDGE_FALLING>;
 		gpio-controller;
 		#gpio-cells = <2>;
 
@@ -404,14 +404,20 @@
 &i2c2 {
 	status = "okay";
 
-	hym8563: hym8563@51 {
-		status = "okay";
-		compatible = "haoyu,hym8563";
+	pcf8563: pcf8563@51 {
+		compatible = "nxp,pcf8563";
 		reg = <0x51>;
 		#clock-cells = <0>;
-		rtc-irq-gpio = <&gpio0 RK_PD4 IRQ_TYPE_EDGE_FALLING>;
-		clock-frequency = <32768>;
 	};
+//
+//	hym8563: hym8563@51 {
+//		status = "okay";
+//		compatible = "haoyu,hym8563";
+//		reg = <0x51>;
+//		#clock-cells = <0>;
+//		rtc-irq-gpio = <&gpio0 RK_PD4 IRQ_TYPE_EDGE_FALLING>;
+//		clock-frequency = <32768>;
+//	};
 };
 
 &csi2_dphy0 {
