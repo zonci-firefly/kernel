@@ -95,6 +95,7 @@
 &route_dsi1 {
     status = "okay";
     connect = <&vp0_out_dsi1>;
+    logo,rotation = <270>;
 };
 
 &video_phy1 {
