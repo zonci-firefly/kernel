@@ -26,7 +26,7 @@
         status = "okay";
         compatible = "pwm-backlight";
 		enable-gpios = <&gpio0 RK_PA0 GPIO_ACTIVE_HIGH>;
-        pwms = <&pwm0 0 50000 1>;
+        pwms = <&pwm4 0 50000 1>;
         brightness-levels = <
              60  60  60  61  61  61  62  62
              62  63  63  63  64  64  64  65
@@ -67,11 +67,11 @@
 };
 
 &pwm4 {
-	status = "disabled";
+	status = "okay";
 };
 
 &pwm0 {
-	status = "okay";
+	status = "disabled";
 	pinctrl-0 = <&pwm0m1_pins>;
 };
 
