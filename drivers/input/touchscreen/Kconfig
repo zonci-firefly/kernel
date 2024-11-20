@@ -1418,5 +1418,6 @@ config TOUCHSCREEN_HX83102
         If unsure, say N.
 
 source "drivers/input/touchscreen/cyttsp5/Kconfig"
+source "drivers/input/touchscreen/jdchipset/Kconfig"
 
 endif
