@@ -30,6 +30,8 @@
 #include <linux/input.h>
 #include <linux/input/mt.h>
 #include <linux/i2c.h>
+#include <linux/spi/spi.h>
+
 #include <linux/slab.h>
 #include <linux/vmalloc.h>
 #include <linux/delay.h>
@@ -62,7 +64,6 @@
 #include <linux/icmp.h>
 #include <linux/udp.h>
 
-
 #ifdef CONFIG_OF
 #include <linux/of_gpio.h>
 #endif
@@ -76,6 +77,9 @@
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
 #include <linux/earlysuspend.h>
 #endif
+
+#define ILITEK_BL_ADDR				0x41
+#define ILITEK_SENSOR_ID_MASK			0xff
 
 #define ILITEK_PLAT_QCOM			1
 #define ILITEK_PLAT_MTK				2
@@ -94,38 +98,48 @@
 #endif
 #endif
 
-enum Gesture_Type {
-	Gesture_Disable = 0,
-	Gesture_Single_Click,
-	Gesture_Double_Click,
-	Gesture_Undefined, /* sentinel */
-};
+#define ILITEK_GESTURE_TYPES			\
+	X(Disable, 	0, "disable")		\
+	X(Single_Click, 1, "single-click")	\
+	X(Double_Click, 2, "double-click")
 #define ILITEK_GESTURE_DEFAULT			Gesture_Disable
 
-#define ILITEK_SLEEP				0
-#define ILITEK_POWEROFF				1
+#define X(_type, _id, _str)	Gesture_##_type = _id,
+enum Gesture_Type {
+	ILITEK_GESTURE_TYPES
+};
+#undef X
 
+#define ILITEK_LOW_POWER_TYPES		\
+	X(Sleep,	0, "sleep")	\
+	X(Idle,		1, "idle")	\
+	X(PowerOff,	2, "poweroff")
+#define ILITEK_LOW_POWER_DEFAULT		Low_Power_Sleep
 
-//#define ILITEK_UPDATE_FW
-//#define ILITEK_ESD_PROTECTION
+#define X(_type, _id, _str)	Low_Power_##_type = _id,
+enum Low_Power_Type {
+	ILITEK_LOW_POWER_TYPES
+};
+#undef X
+
+#define ILITEK_CHECKSUM_FAILED_RELEASE		true
+
 #define ILITEK_TOUCH_PROTOCOL_B
-//#define ILITEK_CHECK_FUNCMODE
 //#define ILITEK_REPORT_PRESSURE
 //#define ILITEK_USE_LCM_RESOLUTION
 //#define ILITEK_ISR_PROTECT
 
-#define ILITEK_LOW_POWER			ILITEK_SLEEP
 #define ILITEK_TUNING_MESSAGE
 #define ILITEK_REGISTER_SUSPEND_RESUME
-
+#define ILITEK_ESD_CHECK_ENABLE			0
 
 #define ILITEK_TOOL
 
 #define ILITEK_ROTATE_FLAG			0
 #define ILITEK_REVERT_X				0
 #define ILITEK_REVERT_Y				0
-#define TOUCH_SCREEN_X_MAX			800	//LCD_WIDTH
-#define TOUCH_SCREEN_Y_MAX			1280	//LCD_HEIGHT
+#define TOUCH_SCREEN_X_MAX			1080	//LCD_WIDTH
+#define TOUCH_SCREEN_Y_MAX			1920	//LCD_HEIGHT
 #define ILITEK_RESOLUTION_MAX			16384
 //#define ILITEK_ENABLE_REGULATOR_POWER_ON
 #define ILITEK_GET_GPIO_NUM
@@ -144,10 +158,6 @@ enum Gesture_Type {
 #include <linux/wakelock.h>
 #endif
 
-#define RAW_DATA_TRANSGER_LENGTH		1024
-#define UPGRADE_LENGTH_BLV1_8			2048
-#define ILI_UPDATE_BY_CHECK_INT
-
 #define ILITEK_TS_NAME				"ilitek_ts"
 
 #define ABSSUB(a, b) ((a > b) ? (a - b) : (b - a))
@@ -158,6 +168,11 @@ enum Gesture_Type {
 #define ILITEK_ENABLE_DMA
 #define ILITEK_DMA_SIZE				4096
 #define ILITEK_USE_MTK_INPUT_DEV
+
+#if define(ILITEK_USE_MTK_INPUT_DEV) && !defined(ILITEK_USE_LCM_RESOLUTION)
+#define ILITEK_USE_LCM_RESOLUTION
+#endif
+
 #ifdef ILITEK_GET_GPIO_NUM
 #undef ILITEK_GET_GPIO_NUM
 #endif
@@ -252,21 +267,4 @@ extern int ilitek_suspend_allwin(struct i2c_client *client, pm_message_t mesg);
 extern int ilitek_resume_allwin(struct i2c_client *client);
 #endif
 
-#define ERR_ALLOC_MEM(X)	((IS_ERR(X) || X == NULL) ? 1 : 0)
-
-static inline void ilitek_kfree(void **mem)
-{
-	if (*mem != NULL) {
-		kfree(*mem);
-		*mem = NULL;
-	}
-}
-
-static inline void ipio_vfree(void **mem)
-{
-	if (*mem != NULL) {
-		vfree(*mem);
-		*mem = NULL;
-	}
-}
 #endif
